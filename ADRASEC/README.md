@@ -123,7 +123,7 @@ Compilation, depuis le dossier qui contient `ADRASEC_Templates.iss` :
 "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" ADRASEC_Templates.iss
 ```
 
-Le résultat, `Modeles_Winlink_Setup_1.1.3.exe`, est autonome et distribuable tel quel.
+Le résultat, `Modeles_Winlink_Setup_1.1.4.exe`, est autonome et distribuable tel quel.
 
 ### Jeux de modèles proposés
 
@@ -251,6 +251,53 @@ Cette ligne doit toujours pointer vers un **autre** fichier `.txt` existant. Une
 > Error writing form data to RMS_Express_Form_..._Viewer.html ReplyTemplate: ...xml : Caractères non conformes dans le chemin d'accès.
 
 Si cette erreur réapparaît, le nom de fichier est le suspect suivant : renommer `AR ADRASEC.txt` sans espaces et reporter le nouveau nom dans la ligne `ReplyTemplate:`.
+
+## Versions
+
+### Version 1.14.0
+
+Version compacte et tactile des quatre fichiers HTML, pensée pour les petits écrans (téléphone, tablette, portable de terrain). **Seule la mise en forme change** : aucun champ n'est ajouté, retiré ou renommé.
+
+#### Taille : avant / après
+
+| Fichier | Avant | Après | Écart |
+|---|---|---|---|
+| `ADRASEC_Message_Initial` | 37 981 o | 26 433 o | −30 % |
+| `ADRASEC_AR_Initial` | 19 800 o | 14 880 o | −25 % |
+| `ADRASEC_Message_Viewer` | 16 287 o | 12 321 o | −24 % |
+| `ADRASEC_AR_Viewer` | 10 372 o | 8 886 o | −14 % |
+| **Total** | **84 440 o** | **62 520 o** | **−26 %** |
+
+Les gains viennent de l'indentation, des commentaires et des règles CSS inutilisées retirés, du JavaScript compacté et du logo allégé.
+
+Compressés en gzip, les écarts sont beaucoup plus faibles : pour les deux visualiseurs la taille compressée augmente même un peu (3 976 → 4 111 o pour Message_Viewer, 2 911 → 3 317 o pour AR_Viewer), à cause du CSS ajouté. Si Winlink compresse le transfert, le gain réel est donc modeste.
+
+#### Mise en forme : avant / après
+
+| | Avant | Après |
+|---|---|---|
+| Écran | Carte centrée de 850 px, marges et ombre | Pleine largeur, 760 px maximum |
+| Logo | 110 px | 52 px, bandeau compact |
+| Type de message | Boutons radio standard | Pastilles tactiles 2 × 2 |
+| Priorité | Boutons radio standard | Trois pastilles pastel en ligne (rouge, orange, vert) |
+| Champs | Texte 14 px, 38 px de haut | Texte 16 px, 44 px pour les choix |
+| Rubriques PAPA, SIERRA, etc. | Titre au-dessus de la saisie | Titre à gauche, saisie à droite |
+| Bouton Envoyer | Petit, en fin de formulaire | Pleine largeur, collé en bas de l'écran |
+| Titres de section | Liseré bleu vif | Bleu pâle |
+| Thème | Clair uniquement | Clair, ou sombre automatique avec un bouton ☾ |
+| Aide ⓘ | Panneau de 30 % | 40 % sur grand écran, plein écran sur petit |
+| Visualiseurs | Valeurs sur 3 colonnes | 2 colonnes sur petit écran, bouton Imprimer pleine largeur |
+
+Au-dessous de 640 px de large, les formulaires passent sur une seule colonne.
+
+#### Thème sombre
+
+- Il s'active tout seul si l'appareil est en mode sombre.
+- Le bouton ☾ en haut à droite permet de basculer à la main (il n'est pas transmis dans le message).
+- En sombre, le logo est posé sur un disque blanc pour rester lisible.
+- À l'impression, le thème sombre n'est jamais appliqué.
+
+
 
 
 Gabarit visuel repris des modèles FNRASEC de F4IXH (Jean-Louis Zola), sous licence MIT.
